@@ -1,0 +1,1 @@
+This repository contains the core implementation of our paper: "TGR-Net on DomainCOCO: Bridging the Reality Gap in Universal Cross-Domain Retrieval via Text-Guided Rectification". The full source code, along with the construction scripts for the new DomainCOCO dataset, will be publicly released upon the acceptance of the paper.
