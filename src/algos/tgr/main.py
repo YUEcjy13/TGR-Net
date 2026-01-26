@@ -15,7 +15,7 @@ from trainer import Trainer
 class Options:
     """ Parameter Configuration for TGR-Net """
     def __init__(self):
-        parser = argparse.ArgumentParser(description='DePro-Final-Clean')
+        parser = argparse.ArgumentParser(description='TGR-Net')
         
         parser.add_argument('--epochs', type=int, default=20)
         parser.add_argument('--early_stop', type=int, default=5)
@@ -32,7 +32,7 @@ class Options:
         parser.add_argument('--clip_backbone', type=str, default='ViT-B/32')
         parser.add_argument('--image_size', default=224, type=int)
         parser.add_argument('--code_path', default=code_path, type=str)
-        parser.add_argument('--dataset_path', default='/root/DePro/src/data', type=str)
+        parser.add_argument('--dataset_path', default='./src/data', type=str)
         parser.add_argument('--dataset', default='DomainCOCO')
         parser.add_argument('--seen_domain', default='quickdraw')
         parser.add_argument('--holdout_domain', default='sketch')
