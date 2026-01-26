@@ -1,0 +1,30 @@
+python -u main.py \
+  --dataset DomainNet \
+  --dataset_path /root/TGR-Net/src/data \
+  --clip_backbone "ViT-B/32" \
+  --image_size 224 \
+  --text DCoOp \
+  --textNumTokens 1 \
+  --vptNumTokens 4 \
+  --generator_layer 2 \
+  --ln_trick \
+  --decouple \
+  --triplet \
+  --epochs 1 \
+  --early_stop 2 \
+  --batch_size 60 \
+  --lr 1e-4 \
+  --num_workers 8 \
+  --seen_domain sketch \
+  --holdout_domain clipart \
+  --gallery_domain real \
+  --include_auxillary_domains 1 \
+  --rectify_beta 0.3 \
+  --disable_beta_warmup \
+  --text_dropout_rate 0.5 \
+  --enable_consistency \
+  --consistency_weight 10.0 \
+  --test_pseudo_label \
+  --test_multiscale \
+  --gallery_beta 0.3 \
+  --log_name tgr
