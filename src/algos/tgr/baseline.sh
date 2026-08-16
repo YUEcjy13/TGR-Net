@@ -1,23 +1,4 @@
-python -u main.py \
-  --dataset DomainCOCO \
-  --dataset_path /root/TGR-Net/src/data \
-  --clip_backbone "ViT-B/32" \
-  --image_size 224 \
-  --text DCoOp \
-  --textNumTokens 1 \
-  --vptNumTokens 4 \
-  --generator_layer 2 \
-  --ln_trick \
-  --decouple \
-  --triplet \
-  --epochs 1 \
-  --early_stop 2 \
-  --batch_size 60 \
-  --lr 1e-4 \
-  --num_workers 8 \
-  --seen_domain sketch \
-  --holdout_domain clipart \
-  --gallery_domain real \
-  --include_auxillary_domains 1 \
-  --rectify_beta 0.0 \
-  --log_name baseline
+#!/usr/bin/env bash
+set -euo pipefail
+REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
+exec bash "${REPO_ROOT}/scripts/run_domaincoco_baseline.sh"

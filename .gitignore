@@ -1,0 +1,37 @@
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Datasets, model weights, and experiment outputs
+data/
+datasets/
+checkpoints/
+models/
+outputs/
+logs/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.jsonl
+*.parquet
+*.arrow
+
+# Large generated artifacts
+*.tar
+*.tar.gz
+*.zip

@@ -1,0 +1,13 @@
+name: tgr-net
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - pytorch-cuda=11.8
+  - pip:
+      - -r requirements.txt

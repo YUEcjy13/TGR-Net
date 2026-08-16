@@ -21,13 +21,8 @@ from src.utils.logger import AverageMeter
 from src.utils.logging import Logger
 
 from src.data.DomainNet import domainnet
-from src.data.Sketchy import sketchy_extended
-from src.data.TUBerlin import tuberlin_extended
-try:
-    from src.data.DomainCOCO import domaincoco
-    from src.data.DomainCOCO.domaincoco import _detect_root_dir
-except ImportError:
-    pass
+from src.data.DomainCOCO import domaincoco
+from src.data.DomainCOCO.domaincoco import _detect_root_dir
 
 from src.utils.metrics import (
     compute_retrieval_metrics, 
@@ -65,10 +60,12 @@ class Trainer:
         print('\nLoading data...')
         data_input = None
         if args.dataset == 'Sketchy':
+            from src.data.Sketchy import sketchy_extended
             data_input = sketchy_extended.create_trvalte_splits(args)
         elif args.dataset == 'DomainNet':
             data_input = domainnet.create_trvalte_splits(args)
         elif args.dataset == 'TUBerlin':
+            from src.data.TUBerlin import tuberlin_extended
             data_input = tuberlin_extended.create_trvalte_splits(args)
         elif args.dataset == 'DomainCOCO':
             data_input = domaincoco.create_trvalte_splits(args)
@@ -153,7 +150,10 @@ class Trainer:
         self.suffix = '-e-' + str(args.epochs) + '_es-' + str(args.early_stop) + '_opt-' + args.optimizer + \
                       '_bs-' + str(args.batch_size) + '_lr-' + str(args.lr)
 
-        self.path_cp = os.path.join(args.code_path, "src/algos/depro/log", args.dataset, self.save_folder_name)
+        output_root = args.output_dir
+        if not os.path.isabs(output_root):
+            output_root = os.path.join(args.code_path, output_root)
+        self.path_cp = os.path.join(output_root, args.dataset, self.save_folder_name)
         if not os.path.exists(self.path_cp): os.makedirs(self.path_cp)
         
         log_file = os.path.join(self.path_cp, args.log_name + ".txt")

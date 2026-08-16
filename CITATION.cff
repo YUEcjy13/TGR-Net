@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use TGR-Net, please cite the CIKM 2026 paper."
+title: "TGR-Net: Text-Guided Rectification for Realistic Universal Cross-Domain Retrieval"
+version: 1.0.0
+date-released: 2026-08-16
+license: MIT
+repository-code: "https://github.com/YUEcjy13/TGR-Net"
+authors:
+  - family-names: Chen
+    given-names: Jiangyue
+    orcid: "https://orcid.org/0009-0003-4407-4490"
+  - family-names: Yao
+    given-names: Li
+    orcid: "https://orcid.org/0000-0003-2930-8407"
+  - family-names: Zhang
+    given-names: Yuanyang
+    orcid: "https://orcid.org/0000-0002-8067-8414"
+  - family-names: Li
+    given-names: Xinwei
+    orcid: "https://orcid.org/0009-0008-0147-858X"
+preferred-citation:
+  type: conference-paper
+  title: "Prompt Contamination in Realistic Universal Cross-Domain Retrieval: Diagnosis and Text-Guided Rectification"
+  authors:
+    - family-names: Chen
+      given-names: Jiangyue
+    - family-names: Yao
+      given-names: Li
+    - family-names: Zhang
+      given-names: Yuanyang
+    - family-names: Li
+      given-names: Xinwei
+  collection-title: "Proceedings of the ACM International Conference on Information and Knowledge Management"
+  year: 2026
+  doi: 10.1145/3799682.3840693

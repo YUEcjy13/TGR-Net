@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
-import sys
-import torch
-import os
 import argparse
+import os
+import sys
+from pathlib import Path
 
-os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
-code_path = '/root/TGR-Net'
-sys.path.append(code_path)
-sys.path.append(os.path.join(code_path, "src"))
-sys.path.append(os.path.join(code_path, "clip"))
+import torch
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+# Support both ``python src/algos/tgr/main.py`` and module-style invocation
+# without assuming a particular clone location.
+for path in (REPO_ROOT, REPO_ROOT / "src", REPO_ROOT / "clip"):
+    path_str = str(path)
+    if path_str not in sys.path:
+        sys.path.insert(0, path_str)
 
 from trainer import Trainer
 
@@ -31,8 +36,10 @@ class Options:
         
         parser.add_argument('--clip_backbone', type=str, default='ViT-B/32')
         parser.add_argument('--image_size', default=224, type=int)
-        parser.add_argument('--code_path', default=code_path, type=str)
-        parser.add_argument('--dataset_path', default='./src/data', type=str)
+        parser.add_argument('--code_path', default=str(REPO_ROOT), type=str)
+        parser.add_argument('--dataset_path', default=str(REPO_ROOT / 'data'), type=str)
+        parser.add_argument('--output_dir', default='outputs', type=str,
+                            help='Directory for logs and checkpoints, relative to --code_path when not absolute.')
         parser.add_argument('--dataset', default='DomainCOCO')
         parser.add_argument('--seen_domain', default='quickdraw')
         parser.add_argument('--holdout_domain', default='sketch')

@@ -6,8 +6,13 @@ import torch.nn.functional as F
 import numpy as np
 import random
 
-from src.algos.depro.DePro_textual import FixedEmbeddings, PromptLearner, DomainPromptLearner, TextEncoder, TextDeltaHead
-from src.algos.depro.DePro_visual import PromptedViT, VisualUDPGenerator
+try:
+    from .DePro_textual import FixedEmbeddings, PromptLearner, DomainPromptLearner, TextEncoder, TextDeltaHead
+    from .DePro_visual import PromptedViT, VisualUDPGenerator
+except ImportError:
+    # ``main.py`` is also supported as a direct script entry point.
+    from DePro_textual import FixedEmbeddings, PromptLearner, DomainPromptLearner, TextEncoder, TextDeltaHead
+    from DePro_visual import PromptedViT, VisualUDPGenerator
 
 from clip import clip
 from clip.model import CLIP
